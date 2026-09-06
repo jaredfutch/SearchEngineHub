@@ -1,2 +1,15 @@
 # Search Engine Hub
-Adjust lines in html file for corresponding search engine you want. Download into folder open SearchEngine html file and search from what you want. Allow pop ups if you want to search all engines at the same time. Adjust code periodically to search string separating the input by + for your search query.
+
+> **Status:** Legacy browser experiment. Preserved as an early multi-search interface prototype.
+
+Search Engine Hub is a small HTML-based project that experiments with sending one query to multiple search services from a single interface.
+
+## Usage
+
+Open the project HTML file locally in a browser and enter a query. Some multi-window behavior may require browser pop-up permission.
+
+## Maintenance note
+
+Search-provider URL formats, query parameters, browser security behavior, and third-party terms can change over time. This repository is therefore retained as a historical prototype and should not be assumed to represent a current production integration.
+
+For current Tech-World projects, use the actively maintained repositories and documentation on this account.
