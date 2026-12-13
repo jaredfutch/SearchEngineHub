@@ -1,12 +1,16 @@
 # Changelog
 
-## 2.0.1 — 2026-12-13
+## 3.0.0 — 2026-12-13
 
-- Embedded all styling and scripts in both HTML entry points to support single-file downloads, including Android content URI viewers that allow JavaScript.
-- Removed local navigation dependency, added blocked-script notice, reproducible build script and standalone regression tests.
+- Restored gold-and-black theme and original emblem.
+- Added independent search windows with dragging, resizing, maximize, minimize, dock, close, tile and cascade.
+- Added actual result adapters for Wikipedia, GitHub, Crossref and optional SearXNG; restored Dogpile and historical MetaCrawler entry.
+- Retained self-contained HTML, explicit external fallback and source attribution.
 
-## 2.0.0 — 2026-12-13
+## 2.0.1
 
-- Modern responsive search workspace, 17 providers, category filtering and safe link generation.
-- Removed obsolete endpoints and unrelated external image requests. Preserved historical files and original entry URL.
-- Added URL regression tests.
+Standalone mobile HTML.
+
+## 2.0.0
+
+Responsive search launcher.
