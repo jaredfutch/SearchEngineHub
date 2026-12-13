@@ -1,0 +1,21 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const http=require('node:http');
+const {createServer}=require('../server.cjs');
+const listen=async server=>{await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));return 'http://127.0.0.1:'+server.address().port;};
+test('HTTP bridge routes, encoding, security, upstream failures and timeouts',async t=>{
+ let seen;
+ const upstream=http.createServer((req,res)=>{seen=new URL(req.url,'http://fixture');const q=seen.searchParams.get('q');if(q==='timeout')return;if(q==='bad'){res.writeHead(503);return res.end();}if(q==='invalid')return res.end('{}');if(q==='large')return res.end('x'.repeat(2000001));res.end(JSON.stringify({results:[{title:'Fixture',url:'https://example.org',content:q,engines:['fixture']}],unresponsive_engines:[],private:'discard'}));});
+ const upstreamURL=await listen(upstream);t.after(()=>{upstream.closeAllConnections();upstream.close();});
+ const server=createServer({upstream:upstreamURL,html:'<!doctype html><body>Workspace</body>',timeoutMs:200});const root=await listen(server);t.after(()=>{server.closeAllConnections();server.close();});
+ const get=async (p,opts)=>fetch(root+p,opts);
+ assert.match(await (await get('/')).text(),/data-local-search="true"/);
+ assert.equal((await (await get('/health')).json()).scope,'local bridge only');
+ const q='C++ & cafe #1';const response=await get('/search?q='+encodeURIComponent(q)+'&upstream=https://evil.test');assert.equal(response.status,200);const data=await response.json();assert.equal(data.results[0].content,q);assert.equal(seen.searchParams.get('q'),q);assert.equal(seen.searchParams.get('format'),'json');assert.equal(seen.searchParams.get('safesearch'),'1');assert.equal(data.private,undefined);
+ assert.equal((await get('/search?q=')).status,400);assert.equal((await get('/search?q='+'x'.repeat(501))).status,400);
+ assert.equal((await get('/search?q=x',{headers:{Origin:'https://evil.test'}})).status,403);assert.equal((await get('/search?q=x',{headers:{'Sec-Fetch-Site':'cross-site'}})).status,403);
+ assert.equal((await get('/search?q=x',{method:'POST'})).status,405);assert.equal((await get('/server.cjs')).status,404);
+ assert.equal((await get('/search?q=bad')).status,502);assert.equal((await get('/search?q=invalid')).status,502);assert.equal((await get('/search?q=large')).status,502);assert.equal((await get('/search?q=timeout')).status,504);
+ assert.throws(()=>createServer({upstream:'file:///etc/passwd',html:'<body>'}));
+});

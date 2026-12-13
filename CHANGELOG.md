@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.1.0 — 2026-12-13
+
+- Optional loopback Node.js search bridge and SearXNG Compose starter.
+- Default general web source in local mode; native result cards include URLs and engine labels, without iframes.
+- Original standalone workspace preserved.
+- Added HTTP integration test source for query encoding, origin restrictions, timeout and upstream errors using a fixture.
+- Live SearXNG/Docker and Android runtime verification pending.
+
 ## 3.0.0 — 2026-12-13
 
 - Restored gold-and-black theme and original emblem.
