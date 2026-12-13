@@ -1,0 +1,6 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {PROVIDERS,buildSearchLinks}=require('../search.js');
+test('17 unique HTTPS destinations',()=>{assert.equal(new Set(PROVIDERS.map(p=>p.id)).size,17);assert.equal(buildSearchLinks('x',PROVIDERS.map(p=>p.id)).length,17);assert.ok(buildSearchLinks('x',PROVIDERS.map(p=>p.id)).every(p=>p.url.startsWith('https://')));});
+test('validation',()=>{for(const q of [' ','x'.repeat(501),'\ud800'])assert.deepEqual(buildSearchLinks(q,['google']),[]);assert.deepEqual(buildSearchLinks('x',null),[]);assert.deepEqual(buildSearchLinks('x',['missing']),[]);});
+test('encoding',()=>assert.equal(new URL(buildSearchLinks('C++ & café #1',['google'])[0].url).searchParams.get('q'),'C++ & café #1'));
+test('deduplication',()=>assert.equal(buildSearchLinks('x',['google','google','unknown']).length,1));
+test('provider-specific formats',()=>{assert.equal(new URL(buildSearchLinks('x',['arxiv'])[0].url).searchParams.get('searchtype'),'all');assert.equal(decodeURIComponent(new URL(buildSearchLinks('from:a #b',['gmail'])[0].url).hash),'#search/from:a #b');assert.equal(new URL(buildSearchLinks('23061',['weather'])[0].url).searchParams.get('q'),'weather 23061');});

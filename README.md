@@ -1,15 +1,31 @@
-# Search Engine Hub
+# SearchEngineHub
 
-> **Status:** Legacy browser experiment. Preserved as an early multi-search interface prototype.
+**One query. Many perspectives.** A local-first, browser-based search workspace by [Tech-World LLC](https://tech-worldllc.com).
 
-Search Engine Hub is a small HTML-based project that experiments with sending one query to multiple search services from a single interface.
+Version **2.0.0** rebuilds the original multi-search experiment into a responsive dashboard.
 
-## Usage
+## Features
 
-Open the project HTML file locally in a browser and enter a query. Some multi-window behavior may require browser pop-up permission.
+- 17 destinations across web, research, development, shopping, media and utilities.
+- Select any combination of providers, filter by category and generate encoded HTTPS links.
+- Open results individually or request multiple tabs. If pop-ups are blocked, individual links still work.
+- No account, analytics, external scripts, cookies, backend, API key or stored search history.
+- Mobile and desktop layouts, labeled inputs and keyboard navigation.
 
-## Maintenance note
+## Get started
 
-Search-provider URL formats, query parameters, browser security behavior, and third-party terms can change over time. This repository is therefore retained as a historical prototype and should not be assumed to represent a current production integration.
+Clone or download the repository and open `index.html` or `SearchEngine.html` in a modern browser. Enter a query (up to 500 characters), select providers, and choose **Build search links**. No dependencies are needed.
 
-For current Tech-World projects, use the actively maintained repositories and documentation on this account.
+For static hosting, serve the repository directory. GitHub Pages is compatible but is not configured by this update.
+
+## How it works
+
+`search.js` contains the allowlisted provider registry and URL builder; `app.js` handles selection and rendering. User input is URL-encoded and inserted into the DOM as text. Links open with noopener/noreferrer. Queries are transmitted only when you open a destination. Providers have separate terms and privacy policies; Gmail uses your currently signed-in account. This is a search launcher, not a crawler, results aggregator or AI search service. Provider URLs may change.
+
+## Testing
+
+Node.js 18 or later: `node --test tests/search.test.js`. Covers encoding, invalid inputs, deduplication, provider count and provider-specific URLs. Browser smoke test: open the page, try narrow and wide screens, change category, submit by Enter, check generated links and pop-up fallback.
+
+## Migration
+
+Legacy URLs, fixed-width tables, hardcoded session IDs, HTTP links and context-menu blocking have been replaced. Original images remain in the repository but are no longer loaded. Original code remains in Git history. Report broken provider links through GitHub Issues without including private queries or credentials.
