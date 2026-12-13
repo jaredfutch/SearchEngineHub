@@ -12,4 +12,5 @@
  $('search-form').addEventListener('submit',event=>{event.preventDefault();links=buildSearchLinks($('query').value,[...selected]);$('links').replaceChildren();$('open-all').disabled=!links.length;if(!links.length){$('status').textContent='Enter a nonblank query and choose at least one provider.';return;}for(const item of links){const a=document.createElement('a'),title=document.createElement('strong'),detail=document.createElement('small');a.className='link';a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';title.textContent=item.name+' ↗';detail.textContent=item.group+' · Open search';a.append(title,detail);$('links').append(a);}$('status').textContent=links.length+' destinations ready. Open individually or try opening all selected tabs.';});
  $('open-all').addEventListener('click',()=>{for(const item of links)window.open(item.url,'_blank','noopener,noreferrer');$('status').textContent='Requested '+links.length+' tabs. Your browser may block multiple pop-ups; individual links remain available.';});
  render();
+ $('script-notice').hidden=true;
 })();

@@ -1,1 +1,165 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=SearchEngine.html"><title>SearchEngineHub</title></head><body><a href="SearchEngine.html">Open SearchEngineHub</a></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A local-first multi-provider search dashboard for research, development and everyday discovery."><meta name="referrer" content="no-referrer"><title>SearchEngineHub | Tech-World</title><style>
+:root{color-scheme:dark;--bg:#07101d;--panel:#101c2d;--border:#32445c;--text:#eaf2ff;--muted:#a8b8cf;--accent:#70e2cb}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#193651 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif;min-height:100vh}a{color:var(--accent)}button,input,select{font:inherit;border:1px solid var(--border);border-radius:12px;background:#0b1727;color:var(--text);padding:12px 15px}button{cursor:pointer;font-weight:650}button:hover:not(:disabled){border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:#09251f;border-color:var(--accent)}:focus-visible{outline:3px solid #f3c76b;outline-offset:3px}.skip{position:absolute;top:-100px;left:12px;background:#102337;padding:12px}.skip:focus{top:12px;z-index:5}.top,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px max(20px,calc((100% - 1120px)/2));border-bottom:1px solid var(--border);flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-size:20px;font-weight:800}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.14em}.mark{display:grid;place-items:center;width:44px;height:44px;background:var(--accent);color:#09251f;border-radius:14px;font-size:26px}.accent{color:var(--accent)}main{max-width:1160px;margin:auto;padding:42px 20px}.hero{padding:12px 0 34px;max-width:790px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--accent)}h1{font-size:clamp(38px,6vw,70px);letter-spacing:-.045em;line-height:1.05;margin:16px 0}h2{font-size:21px;margin:0 0 16px}.hero p,.privacy p,.hint,#status{color:var(--muted)}.hero p{font-size:18px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:25px;margin-bottom:22px;box-shadow:0 12px 50px #0003}.search-row{display:flex;gap:10px;margin:8px 0 20px}.search-row input{flex:1;min-width:0}.controls,.result-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.controls label{display:block;font-size:13px;color:var(--muted)}.controls select{margin-top:6px}.actions{display:flex;gap:8px;flex-wrap:wrap}fieldset{border:0;padding:0;margin:22px 0 0;min-width:0}legend{font-weight:700;margin-bottom:12px}#count{font-size:12px;color:var(--accent)}.providers,.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}.provider{display:flex;gap:10px;align-items:center;background:#0b1727;border:1px solid var(--border);border-radius:13px;padding:14px;cursor:pointer}.provider:has(input:checked){border-color:var(--accent);background:#112b30}.provider input{accent-color:var(--accent);width:18px;height:18px;flex:none}.provider strong,.provider small,.link strong,.link small{display:block}.provider small,.link small{color:var(--muted);font-size:12px}.link{display:block;background:#0b1727;border:1px solid var(--border);border-radius:13px;padding:14px;text-decoration:none}.link:hover{border-color:var(--accent)}.result-head h2{margin:0}.hint{font-size:13px}.privacy{padding:12px 5px}footer{border-top:1px solid var(--border);border-bottom:0;color:var(--muted);font-size:12px}@media(max-width:620px){main{padding:25px 14px}.top{padding:14px}.brand{font-size:16px}.panel{padding:17px}.search-row{flex-direction:column}.hero{padding-bottom:20px}.hero p{font-size:16px}.actions button{font-size:13px;padding:9px}}
+</style></head>
+<body><a class="skip" href="#main">Skip to search</a><header class="top"><a class="brand" href="#main"><span class="mark" aria-hidden="true">S</span><span>SearchEngine<span class="accent">Hub</span><small>TECH-WORLD / DISCOVERY LAB</small></span></a><a href="https://github.com/jaredfutch/SearchEngineHub" target="_blank" rel="noopener noreferrer">Source code ↗</a></header>
+<main id="main"><section class="hero"><div class="eyebrow">ONE QUERY · MANY PERSPECTIVES</div><h1>Explore beyond<br>one search engine.</h1><p>Build your own search workflow across the web, scientific literature, developer resources and more. No server or API key is required.</p></section>
+<section class="panel" aria-labelledby="search-heading"><h2 id="search-heading">Search workspace</h2><form id="search-form"><label for="query">What are you looking for?</label><div class="search-row"><input id="query" type="search" maxlength="500" required placeholder="e.g. satellite communications, Python, Arduino..." autocomplete="off"><button class="primary" type="submit">Build search links</button></div>
+<div class="controls"><div><label for="category">Select a category</label><select id="category"><option value="All">All providers</option></select></div><div class="actions"><button type="button" id="select-visible">Select visible</button><button type="button" id="clear">Clear selection</button></div></div>
+<fieldset><legend>Choose search providers <span id="count"></span></legend><div class="providers" id="providers"></div><p id="script-notice" role="status" class="hint">If search providers do not appear, your file viewer may block JavaScript. Open this HTML in a JavaScript-enabled browser or serve it over HTTPS.</p></fieldset>
+<p class="hint">Choose any combination, then build links. Filtering does not clear your selection.</p></form></section>
+<section class="panel" aria-labelledby="results-heading"><div class="result-head"><h2 id="results-heading">Search destinations</h2><button id="open-all" type="button" disabled>Open selected tabs ↗</button></div><p id="status" role="status" aria-live="polite">Enter a query to generate your links.</p><div id="links" class="links"></div></section>
+<section class="privacy"><h2>Local-first search</h2><p>No account, analytics, cookies, API keys or stored search history. Your query stays in this page until you open a generated link. Each destination has its own privacy policy. SearchEngineHub is a launcher, not a search index or an aggregated results service.</p></section></main>
+<footer>SearchEngineHub · Tech-World LLC · Browser-based research utility <a href="https://tech-worldllc.com" target="_blank" rel="noopener noreferrer">Tech-World ↗</a></footer><script>
+/* SearchEngineHub: allowlisted provider registry and URL construction. */
+const PROVIDERS = [
+  {
+    "id": "google",
+    "name": "Google",
+    "group": "Web",
+    "url": "https://www.google.com/search?q=",
+    "prefix": ""
+  },
+  {
+    "id": "bing",
+    "name": "Bing",
+    "group": "Web",
+    "url": "https://www.bing.com/search?q=",
+    "prefix": ""
+  },
+  {
+    "id": "duckduckgo",
+    "name": "DuckDuckGo",
+    "group": "Web",
+    "url": "https://duckduckgo.com/?q=",
+    "prefix": ""
+  },
+  {
+    "id": "brave",
+    "name": "Brave Search",
+    "group": "Web",
+    "url": "https://search.brave.com/search?q=",
+    "prefix": ""
+  },
+  {
+    "id": "scholar",
+    "name": "Google Scholar",
+    "group": "Research",
+    "url": "https://scholar.google.com/scholar?q=",
+    "prefix": ""
+  },
+  {
+    "id": "pubmed",
+    "name": "PubMed",
+    "group": "Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=",
+    "prefix": ""
+  },
+  {
+    "id": "arxiv",
+    "name": "arXiv",
+    "group": "Research",
+    "url": "https://arxiv.org/search/?searchtype=all&query=",
+    "prefix": ""
+  },
+  {
+    "id": "wikipedia",
+    "name": "Wikipedia",
+    "group": "Research",
+    "url": "https://en.wikipedia.org/w/index.php?search=",
+    "prefix": ""
+  },
+  {
+    "id": "github",
+    "name": "GitHub",
+    "group": "Development",
+    "url": "https://github.com/search?q=",
+    "prefix": ""
+  },
+  {
+    "id": "stackoverflow",
+    "name": "Stack Overflow",
+    "group": "Development",
+    "url": "https://stackoverflow.com/search?q=",
+    "prefix": ""
+  },
+  {
+    "id": "mdn",
+    "name": "MDN Web Docs",
+    "group": "Development",
+    "url": "https://developer.mozilla.org/en-US/search?q=",
+    "prefix": ""
+  },
+  {
+    "id": "amazon",
+    "name": "Amazon",
+    "group": "Shopping",
+    "url": "https://www.amazon.com/s?k=",
+    "prefix": ""
+  },
+  {
+    "id": "ebay",
+    "name": "eBay",
+    "group": "Shopping",
+    "url": "https://www.ebay.com/sch/i.html?_nkw=",
+    "prefix": ""
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube",
+    "group": "Media",
+    "url": "https://www.youtube.com/results?search_query=",
+    "prefix": ""
+  },
+  {
+    "id": "imdb",
+    "name": "IMDb",
+    "group": "Media",
+    "url": "https://www.imdb.com/find/?q=",
+    "prefix": ""
+  },
+  {
+    "id": "gmail",
+    "name": "Gmail",
+    "group": "Utilities",
+    "url": "https://mail.google.com/mail/u/0/#search/",
+    "prefix": ""
+  },
+  {
+    "id": "weather",
+    "name": "Weather via Google",
+    "group": "Utilities",
+    "url": "https://www.google.com/search?q=",
+    "prefix": "weather "
+  }
+];
+function buildSearchLinks(query,ids){
+ const q=String(query??"").trim();
+ if(!q||q.length>500||!Array.isArray(ids))return [];
+ return [...new Set(ids)].flatMap(id=>{
+  const p=PROVIDERS.find(x=>x.id===id);
+  if(!p)return [];
+  let encoded;try{encoded=encodeURIComponent(p.prefix+q);}catch{return [];}
+  return [{id:p.id,name:p.name,group:p.group,url:p.url+encoded}];
+ });
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = {PROVIDERS,buildSearchLinks};
+
+(function init(){
+ const $=id=>document.getElementById(id), selected=new Set(['google','bing','duckduckgo']);let links=[];
+ for(const group of new Set(PROVIDERS.map(p=>p.group))){const o=document.createElement('option');o.value=group;o.textContent=group;$('category').append(o);}
+ const visible=()=>PROVIDERS.filter(p=>$('category').value==='All'||p.group===$('category').value);
+ function invalidate(){links=[];$('links').replaceChildren();$('open-all').disabled=true;$('status').textContent='Build search links to use the current query and selection.';}
+ function count(){$('count').textContent=selected.size+' selected';}
+ function render(){$('providers').replaceChildren();for(const p of visible()){const label=document.createElement('label'),box=document.createElement('input'),copy=document.createElement('span'),title=document.createElement('strong'),detail=document.createElement('small');label.className='provider';box.type='checkbox';box.checked=selected.has(p.id);title.textContent=p.name;detail.textContent=p.group;copy.append(title,detail);label.append(box,copy);$('providers').append(label);box.addEventListener('change',()=>{box.checked?selected.add(p.id):selected.delete(p.id);count();invalidate();});}count();}
+ $('category').addEventListener('change',render);
+ $('select-visible').addEventListener('click',()=>{for(const p of visible())selected.add(p.id);render();invalidate();});
+ $('clear').addEventListener('click',()=>{selected.clear();render();invalidate();});
+ $('query').addEventListener('input',invalidate);
+ $('search-form').addEventListener('submit',event=>{event.preventDefault();links=buildSearchLinks($('query').value,[...selected]);$('links').replaceChildren();$('open-all').disabled=!links.length;if(!links.length){$('status').textContent='Enter a nonblank query and choose at least one provider.';return;}for(const item of links){const a=document.createElement('a'),title=document.createElement('strong'),detail=document.createElement('small');a.className='link';a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';title.textContent=item.name+' ↗';detail.textContent=item.group+' · Open search';a.append(title,detail);$('links').append(a);}$('status').textContent=links.length+' destinations ready. Open individually or try opening all selected tabs.';});
+ $('open-all').addEventListener('click',()=>{for(const item of links)window.open(item.url,'_blank','noopener,noreferrer');$('status').textContent='Requested '+links.length+' tabs. Your browser may block multiple pop-ups; individual links remain available.';});
+ render();
+ $('script-notice').hidden=true;
+})();
+
+</script></body></html>
